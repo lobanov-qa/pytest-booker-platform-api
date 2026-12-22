@@ -42,13 +42,14 @@ def test_get_booking_success(
 
 ## Запуск
 
-Нужны Python 3.11+, Docker и docker compose, Git.
+Нужны Python 3.11+, Java и Maven (платформа собирается под JDK 26, Maven 3.9), Docker с docker compose, Git.
 
-1. Поднять микросервисы:
+1. Собрать и поднять микросервисы:
 
 ```bash
 git clone https://github.com/mwinteringham/restful-booker-platform.git
 cd restful-booker-platform
+mvn clean package -DskipTests -pl auth,booking,room,report,branding,message -am
 docker compose up -d
 ```
 
